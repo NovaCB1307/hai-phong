@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hải Phòng - Hào Khí Đất Cảng</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --dark-red: #4a0000;
+            --blood-red: #8b0000;
+            --bright-red: #da251d;
+            --gold: #ffcc00;
+            --bg-dark: #0f0f0f;
+            --card-bg: #1a1a1a;
+        }
+
+        /* --- Cải thiện cuộn mượt --- */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Hiệu ứng Hoa Phượng Rơi --- */
+        #petal-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .petal {
+            position: absolute;
+            background-color: #ff3333;
+            border-radius: 150% 0 150% 0;
+            opacity: 0.7;
+            filter: drop-shadow(0 0 5px rgba(255,0,0,0.3));
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- Navigation --- */
+        header {
+            background: var(--dark-red);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+
+        /* --- Hero Section Cải Tiến --- */
+        .hero {
+            height: 100vh; /* Tăng chiều cao lên toàn màn hình */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(74, 0, 0, 0.5)), 
+                        url('https://pbgdpl.haiphong.gov.vn/Uploads/TinTuc/637880193155609462.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 10vw, 5rem); /* Tự động co giãn cỡ chữ */
+            color: var(--gold);
+            text-shadow: 3px 3px 20px rgba(0,0,0,1);
+            margin-bottom: 5px;
+        }
+
+        .hero p.subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            color: #f0f0f0;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .stat-item b {
+            color: var(--gold);
+            font-size: 1.8rem;
+            display: block;
+        }
+
+        .stat-item span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .btn-discover {
+            display: inline-block;
+            margin-top: 35px;
+            color: var(--gold);
+            text-decoration: none;
+            border: 2px solid var(--gold);
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn-discover:hover {
+            background: var(--gold);
+            color: var(--dark-red);
+        }
+
+        /* --- Section Styling --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--gold);
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--bright-red);
+            margin: 15px auto;
+        }
+
+        /* --- Grid & Cards --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .wiki-link { text-decoration: none; color: inherit; display: block; }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid #333;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.5);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .card:hover img { transform: scale(1.1); }
+
+        .card-body { padding: 20px; }
+
+        .card-body h3 { color: var(--gold); margin-bottom: 10px; font-size: 1.4rem; }
+
+        .card-body p { font-size: 0.9rem; color: #ccc; margin-bottom: 15px; }
+
+        .tag {
+            display: inline-block;
+            background: var(--blood-red);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        /* --- Video --- */
+        .video-wrapper {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px solid var(--blood-red);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        footer {
+            background: var(--dark-red);
+            padding: 50px 0;
+            text-align: center;
+            border-top: 3px solid var(--gold);
+        }
+
+        .social-icons i {
+            font-size: 1.8rem;
+            margin: 0 15px;
+            color: white;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .social-icons i:hover { color: var(--gold); }
+    </style>
+</head>
+<body>
+
+    <div id="petal-container"></div>
+
+    <header>
+        <nav>
+            <div class="logo">Hải Phòng</div>
+            <ul class="nav-links">
+                <li><a href="#am-thuc">Ẩm thực</a></li>
+                <li><a href="#dia-danh">Địa danh</a></li>
+                <li><a href="#van-hoa">Văn hóa</a></li>
+                <li><a href="#kham-pha">Video</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>HẢI PHÒNG</h1>
+        <p class="subtitle">Thành Phố Hoa Phượng Đỏ</p>
+        
+        <div class="hero-content">
+            <p class="hero-desc">
+                Hải Phòng, mảnh đất nơi đầu sóng ngọn gió, không chỉ là thương cảng sầm uất bậc nhất Việt Nam mà còn là biểu tượng của tinh thần quật khởi, phóng khoáng. Với vẻ đẹp hòa quyện giữa nét cổ kính Pháp thuộc và sự năng động của một đô thị loại I, nơi đây hứa hẹn những trải nghiệm khó quên từ ẩm thực đường phố đến những danh thắng kỳ vĩ.
+            </p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <b>1888</b>
+                    <span>Thành lập</span>
+                </div>
+                <div class="stat-item">
+                    <b>Loại I</b>
+                    <span>Đô thị</span>
+                </div>
+                <div class="stat-item">
+                    <b>Top 3</b>
+                    <span>Kinh tế VN</span>
+                </div>
+                <div class="stat-item">
+                    <b>2M+</b>
+                    <span>Dân số</span>
+                </div>
+            </div>
+            
+            <a href="#am-thuc" class="btn-discover">
+                Bắt đầu hành trình <i class="fas fa-chevron-down" style="margin-left: 10px;"></i>
+            </a>
+        </div>
+    </section>
+
+    <div class="container">
+        
+        <h2 id="am-thuc">Tinh Hoa Ẩm Thực</h2>
+        <div class="content-grid">
+            <a href="https://vi.wikipedia.org/wiki/B%C3%A1nh_%C4%91a_cua" target="_blank" class="wiki-link">
+                <div class="card">
+                    <img src="https://i-giadinh.vnecdn.net/2023/02/25/Buoc-12-thanh-pham-12-3879-1677318715.jpg" alt="Bánh đa cua">
+                    <div class="card-body">
+                        <h3>Bánh Đa Cua</h3>
+                        <p>Sợi bánh đa đỏ đặc trưng quyện cùng nước dùng gạch cua đồng, chả lá lốt và tôm tươi tạo nên hương vị khó quên.</p>
+                        <span class="tag">ĐẶC SẢN SỐ 1</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://vi.wikipedia.org/wiki/B%C3%A1nh_m%C3%AC_cay" target="_blank" class="wiki-link">
+                <div class="card">
+                    <img src="https://static.vinwonders.com/production/banh-mi-que-hai-phong-2.jpg" alt="Bánh mì que">
+                    <div class="card-body">
+                        <h3>Bánh Mì Que</h3>
+                        <p>Chiếc bánh nhỏ xíu kẹp pate béo ngậy, nướng giòn rụm và chấm cùng tương ớt "chí chương" cay nồng.</p>
+                        <span class="tag">ĂN VẶT ĐẤT CẢNG</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://vi.wikipedia.org/wiki/Nem_cua_b%E1%BB%83" target="_blank" class="wiki-link">
+                <div class="card">
+                    <img src="https://ticotravel.com.vn/wp-content/uploads/2023/07/nem_cua_be_hai_phong_12.jpg" alt="Nem cua bể">
+                    <div class="card-body">
+                        <h3>Nem Cua Bể</h3>
+                        <p>Nem hình vuông với nhân thịt cua bể tươi ngon, rán vàng ươm, thơm lừng vị biển.</p>
+                        <span class="tag">ẨM THỰC BIỂN</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <h2 id="van-hoa">Văn Hóa & Lễ Hội</h2>
+        <div class="content-grid">
+            <a href="https://vi.wikipedia.org/wiki/L%E1%BB%85_h%E1%BB%99i_ch%E1%BB%8Di_tr%C3%A2u_%C4%90%E1%BB%93_S%C6%A1n" target="_blank" class="wiki-link">
+                <div class="card">
+                    <img src="https://media.anhp.vn/files/2025/0992.jpg" alt="Chọi trâu Đồ Sơn">
+                    <div class="card-body">
+                        <h3>Lễ Hội Chọi Trâu</h3>
+                        <p>Di sản văn hóa phi vật thể quốc gia, biểu tượng cho tinh thần thượng võ của người Đồ Sơn.</p>
+                        <span class="tag">9/8 ÂM LỊCH</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://blog.vexere.com/le-hoi-hoa-phuong-do-hai-phong/" target="_blank" class="wiki-link">
+                <div class="card">
+                    <img src="https://storage.googleapis.com/blogvxr-uploads/2025/04/dfe7ed0b-lh1-1715344610894214212728-3429877-5321258-2346432-7353605-5305540.jpg" alt="Hoa phượng đỏ">
+                    <div class="card-body">
+                        <h3>Lễ Hội Hoa Phượng Đỏ</h3>
+                        <p>Sự kiện văn hoá, du lịch tiêu biểu với những màn pháo hoa nghệ thuật hoành tráng hàng năm.</p>
+                        <span class="tag">THÁNG 5 HÀNG NĂM</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://vi.wikipedia.org/wiki/H%C3%A1t_%C4%91%C3%BAm" target="_blank" class="wiki-link">
+                <div class="card">
+                    <img src="https://thanhphohaiphong.gov.vn/wp-content/uploads/2023/12/Picture2-4-jpg.webp" alt="Hát Đúm">
+                    <div class="card-body">
+                        <h3>Hát Đúm Thủy Nguyên</h3>
+                        <p>Nét đẹp diễn xướng dân gian với những lời hát đối đáp tình tứ của người dân vùng quê Thủy Nguyên.</p>
+                        <span class="tag">NGHỆ THUẬT DÂN GIAN</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <h2 id="dia-danh">Địa Danh Nổi Tiếng</h2>
+        <div class="content-grid">
+            <a href="https://vi.wikipedia.org/wiki/Qu%E1%BA%A7n_%C4%91%E1%BA%A3o_C%C3%A1t_B%C3%A0" target="_blank" class="wiki-link">
+                <div class="card">
+                    <img src="https://pystravel.vn/_next/image?url=https%3A%2F%2Fbooking.pystravel.vn%2Fuploads%2Fposts%2Favatar%2F1682875474.jpg&w=640&q=75" alt="Cát Bà">
+                    <div class="card-body">
+                        <h3>Quần Đảo Cát Bà</h3>
+                        <p>Khu dự trữ sinh quyển thế giới với Vịnh Lan Hạ tuyệt đẹp và rừng nguyên sinh đa dạng.</p>
+                        <span class="tag">DI SẢN THẾ GIỚI</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://vi.wikipedia.org/wiki/Nh%C3%A0_h%C3%A1t_L%E1%BB%9Bn_H%E1%BA%A3i_Ph%C3%B2ng" target="_blank" class="wiki-link">
+                <div class="card">
+                    <img src="https://www.vietnamairlines.com/content/dam/legacy-site-assets/SEO-images/2025%20SEO/Traffic%20TA/MB/Hai%20phong%20opera%20house/a-cultural-landmark-dating-back-to-the-french-colonial-period.jpg?width=1920" alt="Nhà hát lớn">
+                    <div class="card-body">
+                        <h3>Nhà Hát Lớn</h3>
+                        <p>Kiến trúc Pháp cổ kính ngay trung tâm thành phố, điểm check-in không thể bỏ qua.</p>
+                        <span class="tag">KIẾN TRÚC CỔ</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <h2 id="kham-pha">Khám Phá Qua Video</h2>
+        <div class="video-wrapper">
+            <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+                <iframe src="https://www.youtube.com/embed/WvQ0JMwTUJk" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 10px;" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="social-icons">
+            <a href="https://web.facebook.com/Page.HaiPhong" target="_blank" title="Facebook Hải Phòng"><i class="fab fa-facebook"></i></a>
+            <a href="https://www.youtube.com/@H%E1%BA%A3iPh%C3%B2ngTrongT%C3%B4i" target="_blank" title="Youtube Hải Phòng Trong Tôi"><i class="fab fa-youtube"></i></a>
+        </div>
+        <p style="margin-top: 25px; color: var(--gold); font-weight: bold; letter-spacing: 2px;">TỰ HÀO THÀNH PHỐ CẢNG</p>
+        <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 5px;">&copy; 2026 Designed for 12C11 - Hải Phòng trong trái tim tôi</p>
+    </footer>
+
+    <script>
+        // Hiệu ứng hoa phượng rơi
+        function createPetal() {
+            const container = document.getElementById('petal-container');
+            if(!container) return;
+            const petal = document.createElement('div');
+            
+            const size = Math.random() * 15 + 10 + 'px';
+            petal.classList.add('petal');
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.width = size;
+            petal.style.height = size;
+            petal.style.animationDuration = Math.random() * 3 + 4 + 's'; 
+            petal.style.opacity = Math.random();
+            
+            container.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 7000);
+        }
+        setInterval(createPetal, 300);
+    </script>
+</body>
+</html>
